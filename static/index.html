@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Phân tích cảm xúc văn bản tiếng Việt, kể cả câu ẩn dụ và thành ngữ, bằng Gemini.">
+  <title>Sắc Thái — Đọc cảm xúc sau từng câu chữ</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Thông tin ứng dụng">
+      <a class="brand" href="/" aria-label="Sắc Thái, trang chủ">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>sắc thái<span class="brand-dot">.</span></span>
+      </a>
+
+      <div class="sidebar-middle">
+        <div class="eyebrow sidebar-eyebrow">PHÂN TÍCH NGÔN NGỮ</div>
+        <h2>Hiểu điều<br>câu chữ <em>gợi ra.</em></h2>
+        <p>Nhận diện cảm xúc trong tiếng Việt, từ lời nói thẳng đến ý tứ nằm sau ẩn dụ và tục ngữ.</p>
+        <div class="sidebar-rule"></div>
+        <div class="capability"><span class="capability-number">01</span><span>Đọc văn bản và ngữ cảnh</span></div>
+        <div class="capability"><span class="capability-number">02</span><span>Giải nghĩa bóng khi cần</span></div>
+        <div class="capability"><span class="capability-number">03</span><span>Phân loại cảm xúc có căn cứ</span></div>
+      </div>
+
+      <div class="sidebar-footer"><span class="status-dot"></span> Powered by Gemini API</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <span class="breadcrumb">CÔNG CỤ <span>/</span> PHÂN TÍCH CẢM XÚC</span>
+        <span class="topbar-badge"><span class="topbar-badge-dot"></span> TIẾNG VIỆT</span>
+      </header>
+
+      <div class="workspace">
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-kicker"><span class="kicker-line"></span> PHÂN TÍCH VĂN BẢN THÔNG MINH</div>
+          <h1 id="page-title">Mỗi câu chữ đều<br>có một <span>lớp nghĩa.</span></h1>
+          <p>Nhập một đoạn văn. Chúng tôi giúp bạn nhìn rõ cảm xúc, kể cả khi thông điệp được gửi qua lời ví von hay ẩn ý.</p>
+        </section>
+
+        <div class="analysis-grid">
+          <section class="card input-card" aria-labelledby="input-title">
+            <div class="card-header">
+              <div><div class="section-index">01 / ĐẦU VÀO</div><h2 id="input-title">Văn bản cần phân tích</h2></div>
+              <span class="input-icon" aria-hidden="true">✳</span>
+            </div>
+
+            <form id="analysis-form">
+              <label class="field-label" for="text-input">NỘI DUNG <span class="required">*</span></label>
+              <textarea id="text-input" name="text" maxlength="5000" required placeholder="Ví dụ: Đúng là gần mực thì đen; từ khi vào nhóm này, anh ấy cũng làm việc cẩu thả..."></textarea>
+              <div class="field-meta"><span>Hỗ trợ văn bản thường, ẩn dụ, ca dao và tục ngữ</span><span id="text-count">0 / 5.000</span></div>
+
+              <div class="context-group">
+                <label class="field-label" for="context-input">BỐI CẢNH <span class="optional">TÙY CHỌN</span></label>
+                <input id="context-input" name="context" type="text" maxlength="500" placeholder="Câu này nói về ai hoặc trong tình huống nào?">
+                <p class="field-help">Thêm bối cảnh giúp hiểu đúng những câu nói nhiều tầng nghĩa.</p>
+              </div>
+
+              <div class="form-bottom">
+                <button class="analyze-button" id="analyze-button" type="submit"><span>Phân tích cảm xúc</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+                <span class="form-note">Kết quả do AI tạo, nên xem cùng ngữ cảnh.</span>
+              </div>
+            </form>
+          </section>
+
+          <section class="card result-card" aria-labelledby="result-title" aria-live="polite">
+            <div class="card-header result-header">
+              <div><div class="section-index">02 / KẾT QUẢ</div><h2 id="result-title">Góc nhìn cảm xúc</h2></div>
+              <span class="result-icon" aria-hidden="true">↗</span>
+            </div>
+
+            <div id="result-empty" class="result-empty">
+              <div class="empty-art" aria-hidden="true"><span class="empty-quote">“</span><span class="empty-line one"></span><span class="empty-line two"></span><span class="empty-line three"></span></div>
+              <h3>Chờ một câu chuyện.</h3>
+              <p>Kết quả phân tích sẽ xuất hiện ở đây sau khi bạn nhập văn bản.</p>
+            </div>
+
+            <div id="result-loading" class="result-loading" hidden>
+              <div class="loading-orbit" aria-hidden="true"></div>
+              <h3>Đang đọc giữa những dòng...</h3>
+              <p>Gemini đang xem xét ngữ cảnh và sắc thái của văn bản.</p>
+            </div>
+
+            <div id="result-error" class="result-error" role="alert" hidden>
+              <div class="error-mark" aria-hidden="true">!</div>
+              <h3>Chưa thể phân tích</h3>
+              <p id="error-message"></p>
+            </div>
+
+            <div id="result-content" class="result-content" hidden>
+              <div class="result-lead">
+                <div class="field-label">SẮC THÁI CHỦ ĐẠO</div>
+                <div class="sentiment-row"><span id="sentiment-label" class="sentiment-label"></span><span id="sentiment-score" class="score-pill"></span></div>
+              </div>
+              <div class="score-track" aria-hidden="true"><span id="score-marker"></span></div>
+              <div class="score-labels"><span>TIÊU CỰC</span><span>TRUNG TÍNH</span><span>TÍCH CỰC</span></div>
+              <div id="meaning-block" class="detail-block" hidden><div class="detail-heading">NGHĨA BÓNG</div><p id="figurative-meaning"></p></div>
+              <div class="detail-block"><div class="detail-heading">VÌ SAO?</div><p id="explanation"></p></div>
+              <div id="evidence-block" class="detail-block" hidden><div class="detail-heading">CĂN CỨ TRONG VĂN BẢN</div><div id="evidence-list" class="evidence-list"></div></div>
+              <div id="context-prompt" class="context-prompt" hidden>Thêm bối cảnh ở ô bên trái để có kết quả rõ hơn.</div>
+            </div>
+          </section>
+        </div>
+
+        <section class="examples" aria-labelledby="examples-title">
+          <div class="examples-heading"><div><div class="section-index">THỬ NHANH</div><h2 id="examples-title">Một vài câu để bắt đầu</h2></div><span>NHẤN ĐỂ ĐIỀN MẪU ↗</span></div>
+          <div class="example-list">
+            <button class="example-item" type="button" data-text="Hôm nay mọi việc thật suôn sẻ, tôi rất vui với kết quả." data-context=""><span class="example-number">01</span><span class="example-text">Hôm nay mọi việc thật suôn sẻ...</span><span class="example-arrow" aria-hidden="true">↗</span></button>
+            <button class="example-item" type="button" data-text="Đúng là gần mực thì đen; từ khi vào nhóm này, anh ấy cũng làm việc cẩu thả." data-context="Nhận xét về một đồng nghiệp"><span class="example-number">02</span><span class="example-text">Đúng là gần mực thì đen...</span><span class="example-arrow" aria-hidden="true">↗</span></button>
+            <button class="example-item" type="button" data-text="Anh ấy đúng là một mặt trời, đến đâu cũng khiến mọi người thấy ấm áp." data-context="Lời khen một người bạn"><span class="example-number">03</span><span class="example-text">Anh ấy đúng là một mặt trời...</span><span class="example-arrow" aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+      </div>
+
+      <footer class="page-footer"><span>© SẮC THÁI</span><span>ĐỌC SÂU HƠN. HIỂU RÕ HƠN.</span></footer>
+    </main>
+  </div>
+</body>
+</html>
